@@ -317,7 +317,7 @@ section{padding-block:clamp(64px,7vw,120px)}
 </main>
 
 <footer><div class="wrap"><span>VAS STUDIO 3D | All rights reserved 2026</span><span class="lgl"><a href="#legal" data-lg="ln" data-t="lgN"></a><i>·</i><a href="#privacy" data-lg="pp" data-t="lgP"></a></span></div></footer>
-<a class="stk" id="stk" href="#contact" data-t="cta1"></a>
+<a class="stk off" id="stk" href="#contact" data-t="cta1"></a>
 <div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkH"><form id="bkf" novalidate>
 <button type="button" class="x" aria-label="Close">&times;</button>
 <h3 id="bkH" data-t="bkH"></h3><p class="sub" data-t="bkP"></p>
@@ -466,6 +466,6 @@ m.addEventListener("click",e=>{if(e.target===m||e.target.closest(".x"))close()})
 const hh={"#legal":"ln","#privacy":"pp"}[location.hash];if(hh)addEventListener("load",()=>open(hh));})();</script>
 <script>(()=>{const v=document.querySelector(".crv");if(!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.15}).observe(v)})();</script>
 <script>document.getElementById("svc").addEventListener("click",e=>{const b=e.target.closest(".sx");if(!b)return;const c=b.parentElement,o=c.classList.toggle("op");b.setAttribute("aria-expanded",o)});</script>
-<script>(()=>{const b=document.getElementById("stk"),c=document.getElementById("contact"),h=document.querySelector(".hero .btns, .hero .cta, .hero a.btn");let ci=false,hi=false;const u=()=>b.classList.toggle("off",ci||hi);new IntersectionObserver(e=>{ci=e[0].isIntersecting;u()},{threshold:.15}).observe(c);if(h)new IntersectionObserver(e=>{hi=e[0].isIntersecting;u()}).observe(h)})();</script>
+<script>(()=>{const b=document.getElementById("stk"),c=document.getElementById("contact"),h=document.querySelector(".hero .btns, .hero .cta, .hero a.btn");let ci=false,hi=false;const u=()=>b.classList.toggle("off",ci||hi||scrollY<80);addEventListener("scroll",u,{passive:true});u();new IntersectionObserver(e=>{ci=e[0].isIntersecting;u()},{threshold:.15}).observe(c);if(h)new IntersectionObserver(e=>{hi=e[0].isIntersecting;u()}).observe(h)})();</script>
 </body>
 </html>
