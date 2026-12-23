@@ -440,7 +440,7 @@ function set(l){
   try{localStorage.setItem("vas-lang",l)}catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>set(b.dataset.l)));
-let start="en";try{start=localStorage.getItem("vas-lang")||"en"}catch(e){}
+let start="en";try{start=localStorage.getItem("vas-lang")||"en"}catch(e){}try{const ql=(new URLSearchParams(location.search).get("lang")||"").toLowerCase().slice(0,2);if(T[ql])start=ql}catch(e){}
 set(T[start]?start:"en");
 const hd=document.getElementById("hd");
 const onScroll=()=>hd.classList.toggle("solid",scrollY>40);let ly=scrollY;addEventListener("scroll",()=>{const y=scrollY;if(y<=40){hd.classList.remove("wm");ly=y;return}if(Math.abs(y-ly)<8)return;hd.classList.toggle("wm",y>ly);ly=y},{passive:true});
