@@ -418,6 +418,8 @@ conH:"Faisons briller vos bijoux",offer:"Parlez-nous de votre pièce et de l’u
 conBtn:"Écrire sur Instagram",baseL:"Studio",base:"Barcelone, Espagne",foot:"Animation 3D · Visuels 3D · Campagnes"}};
 
 const F=["w7","hero","w9","w10","w1","w2","w5","w3","w6","w11","w12","w13"];
+/* Phones play lighter copies (…m.mp4) in the grid; tapping a work opens the full-quality file. */
+const LM=new Set(["w7","w9","w10","w1","w2","w5","w3","w6","w11","w12"]),mob=matchMedia("(max-width:860px)").matches;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let vio=null;
 function watch(){
@@ -430,7 +432,7 @@ function set(l){
   const d=T[l];
   document.documentElement.lang=l;
   document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(k==="offer")e.innerHTML=d[k];else e.textContent=d[k]});document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=d[e.dataset.ph]);
-  document.getElementById("grid").innerHTML=d.w.map((w,i)=>`<figure class="work rv in"><div class="v"><video src="media/${F[i]}.mp4" poster="media/${F[i]}.jpg" muted loop playsinline preload="none" aria-label="${esc(w[1])}"></video></div><figcaption><span>${esc(w[1])}</span></figcaption></figure>`).join("");
+  document.getElementById("grid").innerHTML=d.w.map((w,i)=>`<figure class="work rv in"><div class="v"><video src="media/${F[i]}${mob&&LM.has(F[i])?"m":""}.mp4" data-full="media/${F[i]}.mp4" poster="media/${F[i]}.jpg" muted loop playsinline preload="none" aria-label="${esc(w[1])}"></video></div><figcaption><span>${esc(w[1])}</span></figcaption></figure>`).join("");
   document.getElementById("svc").innerHTML=d.s.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><button type="button" class="sx" aria-expanded="false" aria-label="${esc(s[0])}"></button><div class="sl"><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
   document.getElementById("facts").innerHTML=d.f.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join("");
   document.getElementById("pts").innerHTML=d.y.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join("");
@@ -459,7 +461,7 @@ if("IntersectionObserver"in window){
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video"><button type="button" aria-label="Close">&times;</button><video muted loop playsinline></video><p></p></div>
 <script>(()=>{const lb=document.getElementById("lb"),v=lb.querySelector("video"),cap=lb.querySelector("p");
 const close=()=>{lb.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!lb.classList.contains("on")){v.pause();v.removeAttribute("src");v.load()}},450)};
-document.getElementById("grid").addEventListener("click",e=>{const f=e.target.closest(".work");if(!f)return;const g=f.querySelector("video");v.poster=g.poster;v.src=g.currentSrc||g.src;try{v.currentTime=g.currentTime||0}catch(_){}cap.textContent=f.querySelector("figcaption")?.textContent||"";lb.classList.add("on");document.documentElement.style.overflow="hidden";v.play().catch(()=>{})});
+document.getElementById("grid").addEventListener("click",e=>{const f=e.target.closest(".work");if(!f)return;const g=f.querySelector("video");v.poster=g.poster;v.src=g.dataset.full||g.currentSrc||g.src;try{v.currentTime=g.currentTime||0}catch(_){}cap.textContent=f.querySelector("figcaption")?.textContent||"";lb.classList.add("on");document.documentElement.style.overflow="hidden";v.play().catch(()=>{})});
 lb.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});})();</script>
 <script>document.getElementById("more").addEventListener("click",e=>{document.getElementById("grid").classList.remove("closed");e.currentTarget.parentNode.remove();dispatchEvent(new Event("scroll"))});</script>
 <script>(()=>{const L=[...document.querySelectorAll("nav a")];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-45% 0px -50% 0px"});["work","about","why","services","process","contact"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});})();</script>
